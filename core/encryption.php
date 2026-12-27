@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/key_store.php';
+
 function axiom_private_key(): OpenSSLAsymmetricKey {
-    $path = __DIR__ . '/../config/keys/server_private.pem';
-    $pem = @file_get_contents($path);
-    if (!$pem) throw new RuntimeException('Server key unavailable');
+    $pem = rx_private_key_pem();
 
     $key = openssl_pkey_get_private($pem);
     if (!$key) throw new RuntimeException('Invalid server private key');
