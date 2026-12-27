@@ -3,3 +3,16 @@ config/secret.php.bak_env
 yedek_otomatik_*
 config/keys/
 *.pem
+
+.env
+config/secret.php
+data/*
+!data/.htaccess
+storage/logs/*
+tmp/*
+uploads/*
+*.sqlite
+*.sqlite-*
+*.backup*
+*.bak*
+*.debug-backup
