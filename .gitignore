@@ -1,0 +1,5 @@
+.env
+config/secret.php.bak_env
+yedek_otomatik_*
+config/keys/
+*.pem

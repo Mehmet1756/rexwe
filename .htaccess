@@ -1,0 +1,57 @@
+# Hassas uzantılara dışarıdan doğrudan erişimi kapat
+<FilesMatch "\.(sqlite|db|pem|key|env|log|bak|sql|py|sh|md|json)$">
+    Require all denied
+</FilesMatch>
+
+# Gizli dosya ve klasörleri (.git, .env vb.) kapat
+RedirectMatch 404 /\..*$
+
+# Dizin listelemeyi kapat
+Options -Indexes
+
+# Temel güvenlik başlıkları
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# HTTPS Zorlama ve HSTS (Canlı sunucuda SSL aktifken kullan)
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# Statik dosya önbellekleme
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+</IfModule>
+
+<Files ".env">
+    Require all denied
+</Files>
+
+# REXWE_SECURITY_HEADERS
+<Files ".env">
+    Require all denied
+</Files>
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+</IfModule>
